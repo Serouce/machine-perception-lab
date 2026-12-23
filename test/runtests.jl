@@ -1,8 +1,10 @@
 using Test, Random
+include("reference.jl")
 include(joinpath(@__DIR__, "..", "src", "OneBitHearing.jl"))
 using .OneBitHearing
 
 @testset "EXP-001" begin
+    include("mutations.jl")
     @testset "R1 · задержка слева, замена каналов, границы" begin
         r = rand(Xoshiro(933), -90:90, 176)
         for d in (7, 40)
