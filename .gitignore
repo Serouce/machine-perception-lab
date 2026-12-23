@@ -3,6 +3,8 @@
 /.setup/*
 !/.setup/start.jl
 /.local/
+/output/playwright/
+/.playwright-cli/
 /.tmp/
 /tmp/
 /.cache/

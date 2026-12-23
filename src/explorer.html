@@ -1,0 +1,266 @@
+<div class="ear-lab" lang="ru">
+<style>
+.ear-lab{--ink:#112e32;--muted:#496267;--teal:#006e67;--paper:#f8f7f0;--rust:#ae451f;--line:#cbd8d3;background:var(--paper);color:var(--ink);font:16px/1.47 system-ui,sans-serif;max-width:1000px;margin:auto;padding:clamp(14px,3vw,36px);box-sizing:border-box;border-radius:16px;container-type:inline-size;color-scheme:light}
+.ear-lab *{box-sizing:border-box}
+.ear-lab [hidden]{display:none!important}
+.ear-lab h1,.ear-lab h2,.ear-lab h3,.ear-lab p{margin:0 0 10px;color:inherit;line-height:1.4;font-family:inherit;border:0}
+.ear-lab h1{font-size:clamp(29px,5cqw,50px);letter-spacing:-.05em;line-height:1.08}
+.ear-lab h2{font-size:clamp(22px,3.2cqw,31px);letter-spacing:-.035em}
+.ear-lab h3{font-size:19px}
+.ear-lab p{max-width:68ch}
+.ear-lab .over{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.ear-lab .light,.ear-lab small{font-size:14px;color:var(--muted)}
+.ear-lab .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ear-lab .split{justify-content:space-between}
+.ear-lab .nav{padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ear-lab button,.ear-lab input[type=number]{appearance:none;background:#fff;color:var(--ink);border:1px solid #99b2ac;border-radius:9px;padding:8px 13px;font:600 15px/1.3 system-ui,sans-serif;min-height:44px;margin:0;box-shadow:none;cursor:pointer;min-width:44px}
+.ear-lab button:hover{background:#e3f3ec}
+.ear-lab .go,.ear-lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.ear-lab .go:hover{background:#005a55}
+.ear-lab :focus-visible{outline:3px solid #d66b15;outline-offset:3px}
+.ear-lab input[type=number]{width:76px;padding:6px;text-align:center;cursor:text}
+.ear-lab input[type=range]{accent-color:var(--teal);cursor:ew-resize;margin:0;flex:1;height:36px;width:100%;min-width:90px}
+.ear-lab .rail{margin:12px 0 16px;padding:16px 18px;background:#123539;color:#fff;border-radius:13px;font-variant-numeric:tabular-nums}
+.ear-lab .rail small{color:#d2e1df;font-size:13px}
+.ear-lab .bits{display:grid;gap:4px;margin:12px 0 4px;align-items:center}
+.ear-lab .bits b{font:700 clamp(17px,3.6cqw,27px)/1.25 ui-monospace,monospace;text-align:center;color:#fff;padding:4px 0;border-radius:4px}
+.ear-lab .bits .same{background:#9debd0;color:#113636}
+.ear-lab .bits .diff{background:#365356}
+.ear-lab .read{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.ear-lab .read strong{color:#a7f1d8;font-size:clamp(22px,4cqw,33px);font-weight:650;letter-spacing:-.03em}
+.ear-lab .scale{margin:0 56px 10px;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.ear-lab .guess{padding:15px 0 0}
+.ear-lab .guess button{flex:1}
+.ear-lab .guess .go{flex:1.5}
+.ear-lab .section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.ear-lab .portrait{display:grid;grid-template-columns:minmax(170px,28%) 1fr;gap:20px;align-items:center}
+.ear-lab .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.ear-lab .card{border:1px solid var(--line);border-radius:12px;background:white;padding:14px}
+.ear-lab .card strong{display:block;font-size:23px;margin-bottom:6px}
+.ear-lab .accent{color:var(--teal)}
+.ear-lab .hot{color:var(--rust)}
+.ear-lab svg{width:100%;display:block;overflow:visible}
+.ear-lab svg text{font:13px system-ui,sans-serif;fill:var(--muted)}
+.ear-lab .plot{padding:10px 0 4px}
+.ear-lab .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:currentColor}
+.ear-lab table{width:100%;border-collapse:collapse;color:inherit;font:inherit;font-variant-numeric:tabular-nums;margin:12px 0;background:transparent}
+.ear-lab td,.ear-lab th{border:0;border-bottom:1px solid var(--line);padding:8px 4px;text-align:right;background:transparent;color:var(--ink)}
+.ear-lab th{font-size:14px}
+.ear-lab td:first-child,.ear-lab th:first-child{text-align:left}
+.ear-lab tr.tint{background:#e2f1ea}
+.ear-lab .foot{font-size:13px;color:var(--muted)}
+.ear-lab details{margin-top:12px}
+.ear-lab summary{cursor:pointer;padding:8px 0;font-weight:650}
+@container (max-width:580px){
+ .ear-lab .portrait,.ear-lab .duo{grid-template-columns:1fr;gap:10px}
+ .ear-lab .portrait svg{max-width:210px;margin:auto}
+ .ear-lab .rail{padding:12px}
+ .ear-lab .bits{gap:2px}
+ .ear-lab .guess .go{flex-basis:100%}
+ .ear-lab .guess button{padding:9px 7px}
+ .ear-lab td,.ear-lab th{font-size:13px;padding:8px 2px}
+ .ear-lab .row{gap:6px}
+ .ear-lab .nav{align-items:flex-start}
+ .ear-lab button{padding:8px 10px}
+}
+</style>
+<p class="over">Machine Perception Lab &nbsp; / &nbsp; 001</p>
+<h1>С какой стороны звук?</h1>
+<p>Два уха получили один шум. От каждого отсчёта остался только знак. Подвигайте ряды и найдите как можно больше совпадений.</p>
+<div class="row split nav">
+ <div class="row">
+  <button data-el="prev" aria-label="Предыдущая проба">←</button>
+  <label>Проба <input data-el="number" type="number" min="1" max="864" value="1" aria-label="Номер пробы"></label>
+  <span class="light">из 864</span>
+  <button data-el="next" aria-label="Следующая проба">→</button>
+ </div>
+ <div class="row"><span data-el="window" class="light"></span><button data-el="toy">Учебный пример</button></div>
+</div>
+<div class="rail">
+ <div class="read" aria-live="polite"><strong data-el="match"></strong><span data-el="count"></span></div>
+ <div class="bits" data-el="bits" role="img" aria-label="Знаки левого и правого каналов"></div>
+ <div class="row split"><small data-el="part"></small><small>Светлые пары совпали</small></div>
+</div>
+<div class="row split"><label for="exp-lag"><b data-el="lagText"></b></label><span class="light" data-el="micro"></span></div>
+<div class="row">
+ <button data-el="minus" aria-label="Уменьшить сдвиг">−</button>
+ <input type="range" min="-40" max="40" value="0" id="exp-lag" data-el="lag" aria-label="Сдвиг в отсчётах">
+ <button data-el="plus" aria-label="Увеличить сдвиг">+</button>
+</div>
+<div class="scale"><span>−40</span><span>0</span><span>+40</span></div>
+<div class="row split"><span class="light" data-el="pair"></span><div class="row"><button data-el="back" aria-label="Предыдущие пары">‹</button><button data-el="forward" aria-label="Следующие пары">›</button></div></div>
+<p class="light">При плюсе берём более поздний участок слева, при минусе — справа. Если звук раньше пришёл к правому уху, источник, вероятно, справа. Доля сверху учитывает все пары.</p>
+<div class="row guess" data-el="choices" role="group" aria-label="Ваш прогноз">
+ <button aria-pressed="false">Слева</button><button aria-pressed="false">Справа</button><button aria-pressed="false">Не знаю</button>
+ <button class="go" data-el="reveal">Открыть ответ</button>
+</div>
+<section data-el="answer" class="section" hidden>
+ <div class="portrait"><div data-el="head"></div><div>
+ <p class="over" data-el="key"></p><h2 tabindex="-1" data-el="truth"></h2>
+ <p data-el="you"></p><button data-el="jump">К итогам серии ↓</button></div></div>
+ <div class="duo" data-el="decisions"></div>
+ <div class="row"><button data-el="best">Показать лучший сдвиг</button><span data-el="peakInfo" class="light"></span></div>
+ <div class="section">
+  <h3>Где максимум сходства?</h3>
+  <div class="row"><span class="accent"><i class="dot"></i>1 бит</span><span class="hot"><i class="dot"></i>16 бит</span><span class="light">Пунктир — ваш сдвиг</span></div>
+  <div class="plot" data-el="scores"></div>
+  <p class="light">Для знаков сходство равно удвоенной доле совпадений минус один. Для 16 бит важны и величины отсчётов. Точки отмечают лучшие сдвиги каждого метода.</p>
+  <h3>Что дошло до ушей</h3>
+  <div class="row"><span class="accent"><i class="dot"></i>Левое ухо</span><span class="hot"><i class="dot"></i>Правое ухо</span></div>
+  <div class="plot" data-el="waves"></div>
+  <p class="light">Первые 88 отсчётов до квантования. Одна вертикальная шкала для двух каналов. Ниже — знаки первых 32 отсчётов без сдвига.</p>
+  <div class="plot" data-el="signplot"></div>
+ </div>
+ <div class="section" data-el="totals">
+  <h2 tabindex="-1">Как часто угадал алгоритм?</h2>
+  <p>В каждом режиме 256 боковых проб. Отказ остаётся в знаменателе. Верхняя строка каждой пары показывает один бит.</p>
+  <div data-el="table"></div>
+  <p data-el="hyp"></p>
+  <details><summary>Что происходит прямо впереди?</summary><div data-el="center"></div></details>
+  <p class="light">Один манекен, девять направлений, 32 одинаковых для всех углов фрагмента шума. Это проверка модели. Она не измеряет возможности человеческого слуха.</p>
+  <button data-el="again" class="go">Следующая проба ↑</button>
+ </div>
+</section>
+<p class="foot section">EXP-001 · 44 100 Гц · Импульсные отклики KEMAR © 1994 MIT Media Laboratory. Bill Gardner и Keith Martin.</p>
+<script>
+(() => {
+  const root = (typeof currentScript !== "undefined" ? currentScript : document.currentScript).parentElement;
+  const $ = key => root.querySelector('[data-el="'+key+'"]');
+  const data = __DATA__;
+  const totals = __TOTALS__;
+  const colors = ["#006e67","#ae451f"];
+  const age = n => ({88:2,441:10,4410:100})[n];
+  const num = (x,p=1) => x.toFixed(p).replace(".",",").replace("-","−");
+  const signed = x => (x>0?"+":"")+num(x,0);
+  const pct = (x,p=1) => num(100*x,p)+" %";
+  let idx=0, chosen="", offset=0, rec, k=0;
+  const guessers = Array.from($("choices").querySelectorAll("[aria-pressed]"));
+
+  function rows(){
+    const [,,,bits] = rec, m=rec[2]-40;
+    const count = Math.max(6,Math.min(24,Math.floor(($("bits").clientWidth-44)/22)));
+    offset=Math.max(0, Math.min(m-count,offset));
+    const slices=bits.map((v,i)=>v.slice(offset+Math.max(i?-k:k,0),offset+Math.max(i?-k:k,0)+count));
+    $("bits").style.gridTemplateColumns="34px repeat("+count+",1fr)";
+    $("bits").innerHTML=slices.map((v,i)=>"<small>"+(i?"Пр":"Лев")+"</small>"+[...v].map((s,j)=>`<b class="${s===slices[1-i][j]?"same":"diff"}">${s}</b>`).join("")).join("");
+    $("bits").setAttribute("aria-label","Левое ухо "+slices[0]+", правое ухо "+slices[1]);
+    $("part").textContent=`Пары ${offset+1}–${offset+count} из ${m}`;
+    $("pair").textContent=`Первые на экране · Л ${1+offset+Math.max(k,0)} ↔ П ${1+offset+Math.max(-k,0)}`;
+    $("back").onclick=()=>{offset=offset===0?m-count:Math.max(0,offset-count);rows()};
+    $("forward").onclick=()=>{offset=offset+count===m?0:offset+count;rows()};
+  }
+  function shift(value){
+    k=Math.max(-40,Math.min(40,value)); $("lag").value=k;
+    const hits=rec[5][k+40], m=rec[2]-40;
+    $("match").textContent=pct(hits/m)+" совпадений";
+    $("count").textContent=hits+" из "+m+" пар";
+    $("lagText").textContent="Сдвиг · "+signed(k)+" отсч.";
+    $("micro").textContent=(k>0?"+":"")+num(k/44.1,3)+" мс";
+    rows();
+    if(!$("answer").hidden) charts();
+  }
+
+  function scene(i){
+    idx=i; rec=data[idx]; chosen=""; offset=0;
+    $("answer").hidden=true;
+    for(const item of ["key","truth","head","you","decisions","scores","waves","signplot","peakInfo"]) $(item).replaceChildren();
+    $("number").value=idx===864?"":idx+1;
+    $("toy").textContent=idx===864?"К измерениям":"Учебный пример";
+    $("window").textContent=idx===864?"Вымышленные данные":`${age(rec[2])} мс · ${rec[2]} отсч.`;
+    for(const b of guessers){b.setAttribute("aria-pressed","false");b.disabled=false}
+    $("reveal").textContent="Открыть ответ";
+    shift(0);
+  }
+
+  function diagram(a){
+    const t=a*Math.PI/180, x=110+82*Math.sin(t),y=108-82*Math.cos(t);
+    return `<svg viewBox="0 0 220 178" role="img" aria-label="Голова сверху, источник ${signed(a)} градусов">
+    <path d="M28 108 A82 82 0 0 1 192 108" stroke="#9eb9b2" stroke-dasharray="4 5" fill="none"/>
+    <path d="M110 108 L110 12" stroke="#9eb9b2" stroke-dasharray="4 5"/>
+    <path d="M110 108 L${x} ${y}" stroke="#ae451f" stroke-width="2.5"/>
+    <circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#ae451f"/>
+    <circle cx="${x}" cy="${y}" r="7.5" fill="#ae451f"/>
+    <g fill="#dbede6" stroke="#006e67" stroke-width="2.5">
+    <ellipse cx="66" cy="112" rx="7" ry="14"/><ellipse cx="154" cy="112" rx="7" ry="14"/>
+    <path d="M103 65 L110 52 L117 65 C171 73 160 159 110 159 C60 159 49 73 103 65Z"/></g>
+    <text x="110" y="113" text-anchor="middle">нос ↑</text><text x="40" y="117">Л</text><text x="171" y="117">П</text></svg>`;
+  }
+  function explain(e,b){
+    const [d,why,lag,peaks]=e,  m=rec[2]-40;
+    const peak=peaks[0], h=rec[5][peak+40];
+    let msg=why==="ok"?`Сдвиг ${signed(lag)}. По оценке метода ${lag>0?"правое":"левое"} ухо опережает.`:
+      why==="tie"?`Ничья. Лучших сдвигов — ${peaks.length}. ${peaks.length===81?"Все сдвиги равноценны.":peaks.map(signed).join(", ")}`:
+      why==="zero"?"Единственный пик при нуле. Нет опережения.":"Нет допустимых пар с энергией.";
+    if(peaks.length) msg+=b===1?` В максимуме ${h} из ${m} пар (${pct(h/m)}).`:` Сходство ${num(rec[6][peak+40],4)}.`;
+    return `<div class="card"><span class="over" style="color:${colors[b===1?0:1]}">${b===1?"1 бит":"16 бит"}</span><strong>${d}</strong>${msg}</div>`;
+  }
+  function charts(){
+    const [,,,bits,wave,hits,wide,one,sixteen]=rec;
+    const W=Math.max(248,Math.round($("scores").clientWidth)), L=48,R=W-14;
+    function plot(name,title,pairs,start,end,lim,xlabel,steps=false,marks=null){
+      const H=name==="signplot"?128:186, base=H+32, top=28;
+      const x=u=>L+(R-L)*(u-start)/(end-start), y=v=>top+(H-top)*(1-v/lim)/2;
+      let html=`<svg viewBox="0 0 ${W} ${H+57}" role="img" aria-label="${title}"><text x="0" y="15">${title}</text>`;
+      for(const v of [-lim,0,lim]){
+        html+=`<path d="M${L} ${y(v)} H${R}" stroke="${v===0?"#9bb0ac":"#d3dfda"}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${num(v,lim===1?0:1)}</text>`;
+      }
+      const ticks=marks?[-40,-20,0,20,40]:steps?[1,8,16,24,32]:[0,.5,1,1.5,end];
+      for(const u of ticks) html+=`<text x="${x(u)}" y="${base-12}" text-anchor="middle">${marks?signed(u):num(u,steps?0:u===end?2:1)}</text>`;
+      html+=`<text x="${(L+R)/2}" y="${base+13}" text-anchor="middle">${xlabel}</text>`;
+      if(marks)html+=`<path d="M${x(k)} ${top} V${H}" stroke="#182d33" stroke-dasharray="4 3"/>`;
+      pairs.forEach((values,j)=>{
+        const path=values.map((v,i)=>{
+          const X=x(start+(end-start)*i/(values.length-1)).toFixed(2);
+          const Y=(y(v)+(steps?(j?2:-2):0)).toFixed(2);
+          return i===0?"M"+X+" "+Y:steps?"H"+X+"V"+Y:"L"+X+" "+Y;
+        }).join("");
+        html+=`<path d="${path}" fill="none" stroke="${colors[j]}" stroke-width="2" stroke-linejoin="round" opacity=".92"/>`;
+        if(marks) for(const u of marks[j])html+=`<circle cx="${x(u)}" cy="${y(values[u+40])}" r="${j?3:5}" fill="${colors[j]}" stroke="#fff"/>`;
+      });
+      $(name).innerHTML=html+"</svg>";
+    }
+    plot("scores","Сходство", [hits.map(v=>2*v/(rec[2]-40)-1),wide],-40,40,1,"Сдвиг, отсчёты",false,[one[3],sixteen[3]]);
+    const lim=Math.ceil(Math.max(...wave.flat().map(Math.abs))*10)/10;
+    plot("waves","Амплитуда, отн. ед.",wave,0,87/44.1,lim,"Время от начала окна, мс");
+    plot("signplot","Знак",bits.map(v=>[...v.slice(0,32)].map(c=>c==="+"?1:-1)),1,32,1,"Номер отсчёта",true);
+  }
+  function reveal(){
+    if(!$("answer").hidden){$("answer").hidden=true;$("reveal").textContent="Открыть ответ";for(const b of guessers)b.disabled=false;return}
+    const [a,s,n,,,,,one,wide]=rec;
+    $("key").textContent=s?`Ключ CSV · ${a}, ${s}, ${n} · 1 и 16 бит`:"Учебный пример · вне серии";
+    $("head").innerHTML=s?diagram(a):"Все отсчёты равны +1.";
+    $("truth").textContent=s?`Источник ${a===0?"прямо перед головой":a>0?"справа":"слева"} · ${signed(a)}°`:"Постоянные сигналы";
+    $("you").textContent=(chosen?"Ваш прогноз — "+chosen.toLowerCase()+". ":"Прогноз пропущен. ")+(s?(a===0?"Центральная проба не входит в точность.":"Ваш сдвиг при открытии "+signed(k)+"."):"Здесь нет источника и правильной стороны.");
+    $("decisions").innerHTML=explain(one,1)+explain(wide,16);
+    $("best").textContent=one[3].length===1?"К пику одного бита":"К первому из равных пиков";
+    $("best").onclick=()=>{shift(one[3][0]);$("lag").focus();$("bits").scrollIntoView({block:"center"})};
+    $("peakInfo").textContent=one[3].length===1?"Сдвиг "+signed(one[2]):"Выбор пика для просмотра не меняет отказ";
+    $("table").innerHTML='<table><thead><tr><th>мс / бит</th><th>Верно</th><th>Ошибки</th><th>Отказы</th><th>Доля</th></tr></thead><tbody>'+totals.map(([n,b,c,w,u,m])=>`<tr class="${b===1?"tint":""}"><td>${age(n)} / ${b}</td><td>${c}</td><td>${w}</td><td>${u}</td><td>${pct(c/m,2)}</td></tr>`).join("")+"</tbody></table>";
+    $("center").innerHTML=totals.map(([n,b,,,,,l,r,u])=>`<p>${age(n)} мс · ${b} бит · слева ${l}, справа ${r}, отказов ${u}.</p>`).join("");
+    const [, ,c,,,m]=totals.find(t=>t[0]===4410&&t[1]===1);
+    $("hyp").textContent=`На 100 мс у одного бита ${c} из ${m}. Заранее выбранная граница в 90 % ${c/m>=.9?"достигнута":"не достигнута"}.`;
+    $("answer").hidden=false; $("reveal").textContent="Закрыть ответ";
+    for(const b of guessers)b.disabled=true;
+    charts();$("truth").focus({preventScroll:true});$("answer").scrollIntoView({block:"start"});
+  }
+  for(const b of guessers)b.onclick=()=>{chosen=b.textContent;for(const btn of guessers)btn.setAttribute("aria-pressed",String(b===btn))};
+  $("jump").onclick=()=>{$("totals").querySelector("h2").focus();$("totals").scrollIntoView({block:"start"})};
+  $("number").onchange=()=>scene(Math.min(864,Math.max(1,Math.round(+$("number").value)||1))-1);
+  $("prev").onclick=()=>scene((idx+863)%864);
+  $("next").onclick=()=>scene(idx===864?0:(idx+1)%864);
+  $("again").onclick=()=>{$("next").click();$("number").focus();root.scrollIntoView({block:"start"})};
+  $("toy").onclick=()=>scene(idx===864?0:864);
+  $("lag").oninput=e=>shift(+e.target.value);
+  $("minus").onclick=()=>shift(k-1);
+  $("plus").onclick=()=>shift(k+1);
+  $("reveal").onclick=reveal;
+  scene(0);
+  let width=0;
+  const resizer=new ResizeObserver(()=>{
+    if(width!==root.clientWidth){width=root.clientWidth;rows();if(!$("answer").hidden)charts()}
+  });
+  resizer.observe(root);
+  if(typeof invalidation!=="undefined")invalidation.then(()=>resizer.disconnect());
+})();
+</script>
+</div>
