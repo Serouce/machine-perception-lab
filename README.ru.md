@@ -73,6 +73,8 @@
 
 [Алгоритм](src/OneBitHearing.jl) · [Эталон](test/reference.jl) · [План и журнал](specs/001-one-bit-hearing/ExecPlan.md) · [Прогноз](results/001/PREDICTION.md) · [Литература](docs/LITERATURE.ru.md).
 
+[Следующий вопрос](specs/002-next/SPEC.md) и [план второго опыта](specs/002-next/ExecPlan.md) оставлены для обсуждения. Второй эксперимент не запускался.
+
 ## Измерения MIT KEMAR
 
 Bill Gardner и Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. © 1994 MIT Media Laboratory. В клоне ровно 18 оригинальных WAV из `data/KEMAR/full/elev0`. L и R — левое и правое ухо. Номер 000 означает направление вперёд, 090 в полном наборе — вправо. [Условия и загрузка полного набора](THIRD_PARTY_NOTICES.md).

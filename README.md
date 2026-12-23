@@ -66,6 +66,8 @@ Choose unused output names for any further runs. Expect 71 passing tests, 1,728 
 
 [Estimator](src/OneBitHearing.jl) · [Independent implementation](test/reference.jl) · [Execution log](specs/001-one-bit-hearing/ExecPlan.md) · [Forecast](results/001/PREDICTION.md) · [Literature review](docs/LITERATURE.ru.md).
 
+The [next research question](specs/002-next/SPEC.md) and its [proposed plan](specs/002-next/ExecPlan.md) are drafts for discussion. No second experiment has been run.
+
 ## Data and attribution
 
 Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. © 1994 MIT Media Laboratory. The clone includes exactly 18 original mono WAV files under `data/KEMAR/full/elev0`. L and R indicate ears. Positive angles point right. See [data terms and full-set download](THIRD_PARTY_NOTICES.md).
