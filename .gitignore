@@ -63,6 +63,7 @@ LocalPreferences.toml
 !/results/001/run-0[12]/trials.csv
 !/results/001/run-0[12]/summary.csv
 !/results/001/run-0[12]/SPEC.md
+!/results/001/run-0[12]/ExecPlan.md
 !/results/001/run-0[12]/environment.txt
 *.partial
 *.incomplete
